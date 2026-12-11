@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ghub
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/arifbdjh/Ghub.git
+    targetRevision: main
+    path: helm/ghub
+    helm:
+      releaseName: ghub
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ghub
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: networking.k8s.io
+      kind: Ingress
+      jqPathExpressions:
+        - '.spec.rules[]?.http.paths[]? | select((.path // "") | startswith("/.well-known/acme-challenge/"))'

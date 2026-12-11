@@ -1,0 +1,34 @@
+existingSecret: ghub-secrets
+
+imageTag: sha-f7c86a0a5107e05f06a9c304b91f36f8757dcc8e
+
+frontend:
+  image: arifbdjh/ghub-frontend
+  replicas: 2
+  port: 80
+  host: ghub.tech-bangla.com
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 128Mi
+
+backend:
+  image: arifbdjh/ghub-backend
+  replicas: 1
+  port: 2567
+  host: ghub-api.tech-bangla.com
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "2"
+      memory: 1Gi
+
+ingress:
+  enabled: true
+  className: nginx
+  clusterIssuer: letsencrypt-prod
