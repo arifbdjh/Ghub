@@ -1,6 +1,6 @@
 existingSecret: ghub-secrets
 
-imageTag: sha-bd086a6923ff1826a1e67f87f7f9c84eb98cc1a8
+imageTag: sha-939792c2206e53065bbbfa6eb5c440fa705d1e34
 
 frontend:
   image: arifbdjh/ghub-frontend
